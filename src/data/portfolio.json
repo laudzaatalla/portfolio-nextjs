@@ -1,0 +1,362 @@
+{
+  "profile": {
+    "name": "Laudza Atalla Harsono",
+    "headline": "Aspiring Machine Learning / Data Analyst",
+    "location": "Jakarta, Indonesia",
+    "summary": "Lulusan S1 dan S2 Computer Science BINUS yang sedang memperdalam Data Science dan AI/ML melalui bootcamp Dibimbing. Saya suka membangun pipeline end-to-end: dari eksplorasi data, pelatihan model, sampai deployment sebagai aplikasi yang bisa dipakai.",
+    "education": [
+      [
+        "Bootcamp Data Science & AI/Machine Learning",
+        "Dibimbing",
+        "2025 - sekarang"
+      ],
+      [
+        "Magister Komputer (Teknik Informatika)",
+        "BINUS University",
+        "2022 - 2025"
+      ],
+      [
+        "S1 Computer Science",
+        "BINUS University",
+        "2017 - 2021"
+      ]
+    ],
+    "experience": [
+      [
+        "IT Support Intern",
+        "PT First Jakarta International",
+        "Apr - Sep 2020"
+      ]
+    ],
+    "skills": {
+      "Bahasa Pemrograman": [
+        "Python",
+        "Java",
+        "C++"
+      ],
+      "Data": [
+        "Pandas",
+        "SQL (PostgreSQL, MySQL, SQL Server)",
+        "Matplotlib",
+        "Seaborn",
+        "Plotly"
+      ],
+      "Machine Learning": [
+        "Scikit-learn",
+        "XGBoost",
+        "LSTM",
+        "Recommender System"
+      ],
+      "Deep Learning & CV": [
+        "PyTorch",
+        "Hugging Face Transformers",
+        "LoRA",
+        "Ultralytics YOLO",
+        "ONNX"
+      ],
+      "LLM & RAG": [
+        "LangChain",
+        "LangGraph",
+        "Chroma",
+        "FAISS",
+        "RAGAS",
+        "Prompt Engineering"
+      ],
+      "MLOps": [
+        "MLflow",
+        "FastAPI",
+        "Docker",
+        "Prometheus",
+        "Grafana",
+        "Evidently",
+        "Streamlit"
+      ]
+    },
+    "links": {
+      "GitHub": "https://github.com/laudzaatalla",
+      "LinkedIn": "https://www.linkedin.com/in/laudza-atalla-harsono-0573b6195/",
+      "Email": "azzaatalla08@gmail.com"
+    }
+  },
+  "categories": [
+    "NLP & Generative AI",
+    "Computer Vision",
+    "Machine Learning",
+    "MLOps",
+    "Data Analysis"
+  ],
+  "highlights": [
+    {
+      "project": "Efficient Fine-Tuning untuk Edge AI (LoRA + ONNX INT8)",
+      "value": "4x",
+      "label": "lebih kecil setelah kuantisasi INT8, F1 hanya turun 0,005"
+    },
+    {
+      "project": "Custom Object Detection YOLOv8: Apex Legends",
+      "value": "0,878",
+      "label": "mAP@0.5 di data test dengan YOLOv8s"
+    },
+    {
+      "project": "Production-Ready Prompt Engineering",
+      "value": "100%",
+      "label": "ketahanan prompt injection pada prompt V2, naik dari 50%"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Vector Databases for Production RAG",
+      "category": "NLP & Generative AI",
+      "image": "project_vector_db.png",
+      "description": "Asisten tanya-jawab berbasis RAG atas dokumentasi Hugging Face datasets, memakai Chroma dan membandingkan pencarian dense, BM25, dan hybrid.",
+      "details": "62 halaman dokumentasi dipecah menjadi 763 chunk (800 karakter, overlap 100), di-embed dengan all-MiniLM-L6-v2 dan disimpan di Chroma beserta metadata. Pada 12 pertanyaan uji, dense terbaik (hit@5 1,000; MRR 0,778), sedangkan hybrid alpha 0,5 mendapat 0,917 dan 0,674, dan BM25 saja 0,833 dan 0,510: hybrid tidak memperbaiki dense pada data ini. Notebook juga membandingkan indeks Flat, HNSW, dan IVF (FAISS) serta memuat rencana production dan monitoring.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/638d46de536d936530ed19570ba205757333ed48/Vector%20Databases%20for%20Production%20RAG/Assignment_Day_Extra_Class_8_Vector_Databases_for_Production.ipynb",
+      "tags": [
+        "RAG",
+        "Vector Database",
+        "Chroma",
+        "Hybrid Search"
+      ],
+      "slug": "vector-databases-for-production-rag"
+    },
+    {
+      "title": "RAG Evaluation with RAGAS",
+      "category": "NLP & Generative AI",
+      "image": "project_ragas.png",
+      "description": "Mengevaluasi pipeline RAG atas dokumentasi Hugging Face Transformers dengan RAGAS: faithfulness, answer relevancy, dan context recall.",
+      "details": "Pipeline: chunk 500 karakter (overlap 50), all-MiniLM-L6-v2, FAISS top-3, dan LLM untuk menjawab. Test set sintetis 20 pertanyaan (14 sederhana, 6 multi-hop) dibuat dengan RAGAS. Context recall baseline hanya 0,356 (multi-hop 0,19), sehingga masalah utama ada di retrieval, bukan di generation. Faithfulness tinggi ternyata menipu: 7 dari 20 jawaban adalah penolakan jujur yang menjatuhkan answer relevancy (0,421). Notebook juga mengukur noise juri LLM dan menyusun rencana perbaikan berurutan prioritas.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/RAG%20Evaluation%20with%20RAGAS/RAG_Evaluation_with_RAGAS.ipynb",
+      "tags": [
+        "RAG",
+        "RAGAS",
+        "LLM Evaluation",
+        "FAISS"
+      ],
+      "slug": "rag-evaluation-with-ragas"
+    },
+    {
+      "title": "Chatbot RAG Sejarah Kemerdekaan Indonesia",
+      "category": "NLP & Generative AI",
+      "image": "project_rag_chatbot.png",
+      "description": "Chatbot RAG dengan LangChain yang knowledge base-nya bisa ditambah, diganti, dan dihapus, serta vector store yang bisa disimpan dan dimuat ulang.",
+      "details": "Knowledge base dikelola per dokumen dengan metadata doc_id sehingga dokumen bisa diperbarui tanpa membangun ulang seluruh vector store. Evaluasi 12 pertanyaan: pertanyaan faktual selalu menemukan dokumen yang benar (hit rate 8/8), pertanyaan di luar cakupan ditolak dengan benar (2/2), tetapi pertanyaan multi-dokumen gagal (0/2). Akurasi total 8/12, atau 9/12 setelah koreksi kasus spasi khusus U+202F yang membuat pencocokan kata kunci gagal. Rekomendasi: hybrid search, re-ranker, dan evaluasi di level chunk.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/Chatbot%20RAG%20Sejarah%20Kemerdekaan/RAG_Chatbot_Sejarah_Kemerdekaan.ipynb",
+      "tags": [
+        "RAG",
+        "LangChain",
+        "Chatbot"
+      ],
+      "slug": "chatbot-rag-sejarah-kemerdekaan-indonesia"
+    },
+    {
+      "title": "Production-Ready Prompt Engineering",
+      "category": "NLP & Generative AI",
+      "image": "project_prompt.png",
+      "description": "Asisten customer support e-commerce fiktif yang mengubah tiket pelanggan menjadi JSON terstruktur, dengan A/B testing dua versi prompt.",
+      "details": "Prompt V1 (few-shot) dibandingkan dengan V2 (grounding, fallback, dan pertahanan prompt injection) pada 12 test case x 3 run x 2 versi = 72 panggilan Gemini. V2 menaikkan pass rate dari 83,3% ke 91,7%, ketahanan prompt injection dari 50% ke 100%, akurasi eskalasi ke manusia dari 80% ke 100%, dan skor tertimbang dari 84,1 ke 98,6. V2 dipilih untuk produksi, lengkap dengan changelog dan rencana perbaikan.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/Production-Ready%20Prompt%20Engineering/Production_Ready_Prompt_Engineering.ipynb",
+      "tags": [
+        "Prompt Engineering",
+        "LLM",
+        "Structured Output",
+        "A/B Testing"
+      ],
+      "slug": "production-ready-prompt-engineering"
+    },
+    {
+      "title": "Efficient Fine-Tuning untuk Edge AI (LoRA + ONNX INT8)",
+      "category": "NLP & Generative AI",
+      "image": "project_edge_ai.png",
+      "description": "Fine-tuning DistilBERT dengan LoRA untuk sentimen IMDB, lalu export ke ONNX dan kuantisasi INT8 agar ringan dijalankan di CPU.",
+      "details": "Empat konfigurasi LoRA dibandingkan; terbaik (r=8, alpha=16) mencapai accuracy 0,846 dan macro-F1 0,845 di test dengan hanya 1,09% parameter yang dilatih. ONNX INT8 memperkecil model 4x (255,5 MB menjadi 64,3 MB) dan mempercepat inference 1,8x (172,8 menjadi 96,3 ms per sampel di CPU) dengan penurunan F1 hanya 0,005. Analisis error menunjukkan 95,5% kesalahan berasal dari review yang terpotong di 128 token.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/Edge%20AI%20LoRA%20DistilBERT%20ONNX/edge_ai_lora_distilbert_imdb.ipynb",
+      "tags": [
+        "LoRA",
+        "DistilBERT",
+        "ONNX",
+        "Quantization"
+      ],
+      "slug": "efficient-fine-tuning-untuk-edge-ai-lora-onnx-int8"
+    },
+    {
+      "title": "Emotion Analysis dengan Transformers (GoEmotions)",
+      "category": "NLP & Generative AI",
+      "image": "project_emotion.png",
+      "description": "Fine-tuning DistilBERT untuk mengklasifikasikan komentar Reddit ke 6 emosi utama plus neutral.",
+      "details": "28 label GoEmotions dipetakan menjadi 7 kelas. Setelah fine-tuning, accuracy naik dari 0,25 (baseline) ke 0,70 dan F1 weighted dari 0,19 ke 0,70. Kelas kecil masih lemah (disgust F1 0,39, fear 0,56) dan anger sering lolos sebagai neutral (22,8%), sehingga direkomendasikan review manual untuk prediksi neutral dengan confidence rendah serta penambahan data untuk kelas minoritas.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/Emotion%20Analysis%20Transformers/emotion_analysis_transformers.ipynb",
+      "tags": [
+        "NLP",
+        "Transformers",
+        "DistilBERT",
+        "Classification"
+      ],
+      "slug": "emotion-analysis-dengan-transformers-goemotions"
+    },
+    {
+      "title": "Named Entity Recognition Bahasa Indonesia",
+      "category": "NLP & Generative AI",
+      "image": "project_ner.png",
+      "description": "Fine-tuning mBERT untuk mengenali nama orang, lokasi, dan organisasi (format BIO) pada teks Wikipedia bahasa Indonesia.",
+      "details": "Pada test set silver (2.024 kalimat), F1 keseluruhan 0,762 (LOC 0,837, ORG 0,723, PER 0,673). Pada gold standard berlabel manusia F1 turun ke 0,357, lalu naik ke 0,441 setelah teknik windowing. Analisis error menemukan kesalahan pada nama institusi yang memuat nama orang (mis. Stadion Gelora Bung Karno terbaca PER). Notebook juga membahas evaluasi bias per topik serta privasi dan etika data.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/NER%20Bahasa%20Indonesia/Mini_Project_NER_Indonesia.ipynb",
+      "tags": [
+        "NLP",
+        "NER",
+        "mBERT",
+        "Bahasa Indonesia"
+      ],
+      "slug": "named-entity-recognition-bahasa-indonesia"
+    },
+    {
+      "title": "Custom Object Detection YOLOv8: Apex Legends",
+      "category": "Computer Vision",
+      "image": "project_yolo_apex.png",
+      "description": "Mendeteksi karakter (avatar) dan objek pada screenshot gameplay Apex Legends dengan YOLOv8, lalu deploy ke ONNX.",
+      "details": "Dataset Roboflow 100 (3.689 gambar, augmentasi 2x pada train) dicek dulu dari duplikat antar split. Tiga konfigurasi dilatih; terbaik YOLOv8s dengan mAP@0.5 0,878 dan mAP@0.5:0.95 0,566 di test, recall naik dari 0,735 (YOLOv8n) ke 0,825. Sumber error terbesar adalah class imbalance (avatar:object 6,3:1) dan objek kecil (miss rate 27% vs 7% untuk objek besar). Model diekspor ke ONNX dan diuji dengan onnxruntime.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/YOLOv8%20Object%20Detection%20Apex%20Legends/yolov8_apex_object_detection.ipynb",
+      "tags": [
+        "Computer Vision",
+        "YOLOv8",
+        "Object Detection",
+        "ONNX"
+      ],
+      "slug": "custom-object-detection-yolov8-apex-legends"
+    },
+    {
+      "title": "Forecasting Saham BCA: LSTM vs ARIMA",
+      "category": "Machine Learning",
+      "image": "project_lstm_arima.png",
+      "description": "Membandingkan LSTM (single-step dan multi-step) dengan ARIMA(2,1,0) dan baseline Naive untuk peramalan harga saham BBCA.JK.",
+      "details": "Data harian BBCA.JK 2019-2026, split kronologis 80/10/10, scaler hanya di-fit pada data train, 7 konfigurasi LSTM. Pada test set, RMSE single-step LSTM sekitar 154 vs ARIMA sekitar 140 dan Naive sekitar 138: tidak ada model yang mengalahkan baseline Naive, sesuai sifat harga saham yang mendekati random walk. Mengubah target menjadi selisih terhadap harga terakhir menurunkan RMSE multi-step dari sekitar 899 menjadi sekitar 248.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/9cdc67becaf3c2a29e17bc9b107c9fb902cdec90/LSTM%20vs%20ARIMA%20Forecasting%20Harga%20Saham%20BCA/Assignment_Day_Extra_Class_2_LSTM_for_Time_Series_Forecasting.ipynb",
+      "tags": [
+        "Time Series",
+        "LSTM",
+        "ARIMA"
+      ],
+      "slug": "forecasting-saham-bca-lstm-vs-arima"
+    },
+    {
+      "title": "Hybrid Recommender System (MovieLens)",
+      "category": "Machine Learning",
+      "image": "project_recommender.png",
+      "description": "Sistem rekomendasi film yang menggabungkan model explicit (SVD, NMF) dan implicit (ALS), dievaluasi dengan precision@10, recall@10, dan NDCG@10.",
+      "details": "MovieLens ml-latest-small: 610 user, 9.724 film, 100.836 rating (sparsity 98,3%). ALS setelah tuning mencapai NDCG@10 0,2627, jauh di atas Popularity (0,1577) dan SVD (0,0629). SVD punya RMSE terbaik (0,879) tetapi ranking-nya buruk, sehingga RMSE bukan penunjuk kualitas ranking. Hybrid NMF+ALS mencapai 0,2659, namun selisihnya dari ALS tidak signifikan secara statistik.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/edda14a54378666e868f636b6f2712e4e2c7845a/Hybrid%20Recommender%20System%20(MovieLens)/Assignment_Day_Extra_Class_9_Building_Recommender_Systems_with_Matrix_Factorization.ipynb",
+      "tags": [
+        "Recommender System",
+        "Matrix Factorization",
+        "ALS"
+      ],
+      "slug": "hybrid-recommender-system-movielens"
+    },
+    {
+      "title": "Hybrid Recommender Buku (Goodbooks-10k)",
+      "category": "Machine Learning",
+      "image": "project_goodbooks.png",
+      "description": "Rekomendasi buku yang menggabungkan content-based (TF-IDF) dan item-based collaborative filtering dengan bobot yang di-tuning.",
+      "details": "Evaluasi hold-out 20% buku yang disukai per user. Hybrid mencapai NDCG@10 0,359 (baseline popularitas 0,099) dengan coverage sekitar 54% katalog, dan model hanya 0,3 MB. Uji bootstrap dipakai untuk mengecek apakah keunggulan hybrid atas CF berarti, dan simulasi cold-start menunjukkan NDCG naik dari 0,144 (1 buku di profil) ke 0,246 (10 buku). Rekomendasi: onboarding 'pilih 3-5 buku favorit' dan A/B test online.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/Hybrid%20Recommender%20Goodbooks/Mini_Project_Hybrid_Recommender_Goodbooks.ipynb",
+      "tags": [
+        "Recommender System",
+        "Content-Based",
+        "Collaborative Filtering"
+      ],
+      "slug": "hybrid-recommender-buku-goodbooks-10k"
+    },
+    {
+      "title": "Regularized Regression: Harga Rumah Boston",
+      "category": "Machine Learning",
+      "image": "project_boston_regression.png",
+      "description": "Ridge dan Lasso untuk memprediksi harga rumah (medv) pada Boston Housing, dengan seleksi fitur dan tuning alpha.",
+      "details": "Data dibagi train/validation/test dan distandardisasi. Empat varian (Ridge dan Lasso, fitur penuh dan fitur terpilih) dibandingkan di validation; terbaik Ridge fitur penuh (val RMSE 4,31). Di test set Ridge dan Lasso hampir sama: RMSE 5,00, MAE 3,40 (dalam ribuan USD), dan MAPE sekitar 18,8%. Notebook membahas kapan memakai RMSE, MAE, atau MAPE untuk komunikasi bisnis.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/house-regression-boston/HW_REGRESSION_notebook.ipynb",
+      "tags": [
+        "Regression",
+        "Ridge",
+        "Lasso"
+      ],
+      "slug": "regularized-regression-harga-rumah-boston"
+    },
+    {
+      "title": "House Price MLOps: MLflow, FastAPI, Docker",
+      "category": "MLOps",
+      "image": "project_mlops.png",
+      "description": "Pipeline MLOps end-to-end untuk prediksi harga rumah: kode modular, MLflow tracking, logging dan monitoring, API FastAPI, dan Docker.",
+      "details": "Tiga model (Ridge, Random Forest, Gradient Boosting) dicatat di MLflow; model terbaik Ridge (RMSE test 19.492 USD, R² 0,928) didaftarkan ke Model Registry. API FastAPI dengan validasi Pydantic, log JSON terstruktur, metrik Prometheus, dan dashboard Grafana. Semua layanan berjalan dengan docker-compose dan diuji dengan pytest.",
+      "link": "https://github.com/laudzaatalla/Assignment-Day-47-Python-Powered-MLOps",
+      "tags": [
+        "MLOps",
+        "MLflow",
+        "FastAPI",
+        "Docker",
+        "Prometheus"
+      ],
+      "slug": "house-price-mlops-mlflow-fastapi-docker"
+    },
+    {
+      "title": "Model Monitoring dengan Evidently (Bike Sharing)",
+      "category": "MLOps",
+      "image": "project_monitoring.png",
+      "description": "Memantau model regresi jumlah sewa sepeda yang dilatih pada 2011 terhadap data 2012 per bulan: drift, performa, alert otomatis, dan dashboard.",
+      "details": "MAE model naik 2,8 sampai 5,1 kali baseline sepanjang 2012 dengan underprediksi 28-49%. Drift fitur ternyata sebagian besar musiman dan tidak menjelaskan degradasi; penyebab utamanya pergeseran konsep (permintaan 2012 lebih tinggi). Simulasi retraining menurunkan rata-rata MAE dari 91,8 ke 43,2. Rekomendasi: jadikan alert performa sebagai pemicu retraining dan pakai referensi yang sadar musim.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/Model%20Monitoring%20Evidently/Model_Monitoring_Evidently.ipynb",
+      "tags": [
+        "MLOps",
+        "Evidently",
+        "Data Drift",
+        "Monitoring"
+      ],
+      "slug": "model-monitoring-dengan-evidently-bike-sharing"
+    },
+    {
+      "title": "EDA dan Data Storytelling: Telco Customer Churn",
+      "category": "Data Analysis",
+      "image": "project_telco_churn.png",
+      "description": "Eksplorasi, feature engineering, dan visualisasi untuk menjawab siapa pelanggan yang paling rentan churn dan mengapa.",
+      "details": "Lima pertanyaan analisa dijawab dengan groupby, pivot table, dan crosstab, ditambah correlation heatmap. Segmen paling rentan: pelanggan baru dengan kontrak month-to-month, fiber optic, dan pembayaran electronic check. Tenure berkorelasi negatif dengan churn (r = -0,35), dan alasan churn terbanyak adalah tawaran kompetitor serta kualitas layanan, bukan semata harga.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/EDA%20Telco%20Customer%20Churn/EDA_Data_Visualization_Telco_Churn.ipynb",
+      "tags": [
+        "EDA",
+        "Data Visualization",
+        "Storytelling"
+      ],
+      "slug": "eda-dan-data-storytelling-telco-customer-churn"
+    },
+    {
+      "title": "Uji Hipotesis: Customer Personality Analysis",
+      "category": "Data Analysis",
+      "image": "project_hypothesis.png",
+      "description": "Statistik deskriptif dan uji hipotesis untuk melihat apakah keberadaan anak kecil di rumah berkaitan dengan pengeluaran wine.",
+      "details": "Uji normalitas (Shapiro-Wilk) dan homogenitas varians (Levene) menunjukkan asumsi t-test tidak terpenuhi, sehingga dipakai Mann-Whitney U (dikonfirmasi Welch's t-test). Pelanggan tanpa anak kecil rata-rata membelanjakan 452 untuk wine vs 103 untuk yang punya anak kecil (p < 0,001). Implikasinya: status anak bisa menjadi variabel segmentasi kampanye, dengan catatan ini asosiasi, bukan sebab-akibat.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/Hypothesis%20Testing%20Customer%20Personality/marketing_campaign_hypothesis_testing.ipynb",
+      "tags": [
+        "Statistics",
+        "Hypothesis Testing"
+      ],
+      "slug": "uji-hipotesis-customer-personality-analysis"
+    },
+    {
+      "title": "Data Preparation Mini Project",
+      "category": "Data Analysis",
+      "image": "project_data_prep.png",
+      "description": "Rangkaian data preparation pada beberapa dataset: outlier, missing value, encoding, integrasi data, dan feature scaling.",
+      "details": "Penanganan outlier dengan IQR (California Housing), missing value (data perusahaan), label, mean, dan one-hot encoding (Telco), merge, append, filtering, groupby, pivot table, dan crosstab pada data penjualan supermarket, serta Standard dan Min-Max scaling. Split data dilakukan sebelum transformasi untuk mencegah kebocoran data.",
+      "link": "https://github.com/laudzaatalla/ML-Project/blob/main/Data%20Preparation%20Mini%20Project/Data_Preparation_Mini_Project.ipynb",
+      "tags": [
+        "Data Cleaning",
+        "Pandas",
+        "Feature Engineering"
+      ],
+      "slug": "data-preparation-mini-project"
+    }
+  ],
+  "categoryColors": {
+    "NLP & Generative AI": "#1F77B4",
+    "Computer Vision": "#FF7F0E",
+    "Machine Learning": "#2CA02C",
+    "MLOps": "#9467BD",
+    "Data Analysis": "#D62728"
+  },
+  "streamlitUrl": ""
+}
