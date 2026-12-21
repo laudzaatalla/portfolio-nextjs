@@ -37,7 +37,7 @@ export default function Constellation() {
     scene.add(key);
 
     const world = new THREE.Group();
-    world.rotation.x = 0.18;
+    world.rotation.x = 0.08;
     scene.add(world);
 
     // Inti di tengah: icosahedron kaca + rangka
@@ -63,15 +63,15 @@ export default function Constellation() {
     const sphereGeo = new THREE.SphereGeometry(1, 32, 32);
     categories.forEach((cat, ci) => {
       const members = projects.filter((p) => p.category === cat);
-      const theta = (ci / categories.length) * Math.PI * 2;
-      const phi = Math.PI / 2 + (ci % 2 ? 0.45 : -0.45);
-      const center = new THREE.Vector3().setFromSphericalCoords(4, phi, theta);
+      // Pusat bidang tersebar di lingkaran yang menghadap kamera agar tidak saling menutupi
+      const theta = Math.PI / 2 + (ci / categories.length) * Math.PI * 2;
+      const center = new THREE.Vector3(Math.cos(theta) * 3.7, Math.sin(theta) * 3.0, (ci % 2 ? 0.4 : -0.4));
       const color = new THREE.Color(colorOf(cat));
       const placed: THREE.Vector3[] = [];
+      const r = members.length > 1 ? 0.45 + members.length * 0.09 : 0;
       members.forEach((p, i) => {
-        const a = (i / Math.max(members.length, 1)) * Math.PI * 2 + ci;
-        const r = members.length > 1 ? 0.75 + (i % 2) * 0.35 : 0;
-        const pos = center.clone().add(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r * 0.8, Math.sin(a * 1.7) * 0.6));
+        const a = (i / Math.max(members.length, 1)) * Math.PI * 2 + theta;
+        const pos = center.clone().add(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, Math.sin(a * 2) * 0.25));
         const size = 0.17 + (p.link ? 0.05 : 0);
         const m = new THREE.Mesh(
           sphereGeo,
@@ -82,12 +82,14 @@ export default function Constellation() {
         m.userData = { title: p.title, slug: p.slug, category: cat, base: size, phase: Math.random() * 6 };
         world.add(m);
         nodes.push(m);
-        // garis ke anggota lain di bidang yang sama
-        placed.forEach((q) => {
-          linePts.push(pos.x, pos.y, pos.z, q.x, q.y, q.z);
-          lineCols.push(color.r, color.g, color.b, color.r, color.g, color.b);
-        });
         placed.push(pos);
+      });
+      // garis melingkar antar anggota bidang (bukan semua-ke-semua, agar rapi)
+      placed.forEach((q, i) => {
+        if (placed.length < 2 || (placed.length === 2 && i === 1)) return;
+        const n = placed[(i + 1) % placed.length];
+        linePts.push(q.x, q.y, q.z, n.x, n.y, n.z);
+        lineCols.push(color.r, color.g, color.b, color.r, color.g, color.b);
       });
       // garis pusat bidang ke inti
       linePts.push(center.x, center.y, center.z, 0, 0, 0);
@@ -117,7 +119,7 @@ export default function Constellation() {
       const { clientWidth: w, clientHeight: h } = mount;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      camera.position.z = w < 640 ? 14 : 11;
+      camera.position.z = w < 640 ? 16.5 : 13;
       camera.updateProjectionMatrix();
     };
     resize();
@@ -125,7 +127,7 @@ export default function Constellation() {
     ro.observe(mount);
 
     // Interaksi
-    const ray = new THREE.Raycaster();
+    const PICK_PX = 26;
     const pointer = new THREE.Vector2(9, 9);
     const target = { x: 0, y: 0 };
     let hovered: THREE.Mesh | null = null;
@@ -153,6 +155,7 @@ export default function Constellation() {
 
     const start = performance.now();
     let last = start;
+    let sway = 0;
     let raf = 0;
     const tmp = new THREE.Vector3();
     const tick = () => {
@@ -163,16 +166,32 @@ export default function Constellation() {
       last = now;
       const t = (now - start) / 1000;
       if (!reduced) {
-        world.rotation.y += (hovered ? 0.02 : 0.12) * dt;
+        if (!hovered) sway += dt;
+        world.rotation.y = Math.sin(sway * 0.25) * 0.35;
         core.rotation.x = t * 0.15;
         core.rotation.z = t * 0.1;
         dustPts.rotation.y = -t * 0.02;
       }
-      world.rotation.x += (0.18 + target.y - world.rotation.x) * 0.05;
+      world.rotation.x += (0.08 + target.y - world.rotation.x) * 0.05;
       scene.rotation.y += (target.x - scene.rotation.y) * 0.05;
 
-      ray.setFromCamera(pointer, camera);
-      const hit = ray.intersectObjects(nodes, false)[0]?.object as THREE.Mesh | undefined;
+      // Pilih bola yang pusatnya paling dekat dengan kursor (di layar), agar bola kecil
+      // atau yang agak tertutup tetap mudah diklik.
+      let hit: THREE.Mesh | undefined;
+      if (pointer.x < 2) {
+        const r = mount.getBoundingClientRect();
+        let best = PICK_PX * PICK_PX;
+        for (const n of nodes) {
+          n.getWorldPosition(tmp).project(camera);
+          const dx = ((tmp.x - pointer.x) / 2) * r.width;
+          const dy = ((tmp.y - pointer.y) / 2) * r.height;
+          const d = dx * dx + dy * dy;
+          if (d < best) {
+            best = d;
+            hit = n;
+          }
+        }
+      }
       if ((hit ?? null) !== hovered) {
         hovered = hit ?? null;
         renderer.domElement.style.cursor = hovered ? "pointer" : "default";
